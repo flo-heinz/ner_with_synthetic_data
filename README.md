@@ -292,20 +292,6 @@ The evaluation pipeline calculates precision, recall, and F1 score. The thesis r
 
 ---
 
-## Sample Data Format
-
-GLiNER training examples contain tokenized text and entity annotations:
-
-```json
-{
-  "tokenized_text": ["Wind", "turbines", "generate", "electricity", "."],
-  "ner": [[0, 1, "wind_energy"]]
-}
-```
-
-Each entity annotation follows the format `[start_token, end_token, label]`, using zero-based token indices and an inclusive ending index.
-
----
 
 ## Notes
 
