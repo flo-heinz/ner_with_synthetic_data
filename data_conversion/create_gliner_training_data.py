@@ -10,10 +10,10 @@ positive examples into one output JSON file.
 
 Example usage:
     # Run with default input and output paths
-    python convert_gliner_commented.py
+    python create_gliner_training_data.py
 
     # Override input and output paths
-    python convert_gliner_commented.py \
+    python create_gliner_training_data.py \
         --input-dir data/local/ner/outputs/engage-ft-auto-filtered \
         --output-file data/local/ner/gliner_training_data_filtered/data.json
 """
