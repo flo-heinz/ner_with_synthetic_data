@@ -53,7 +53,7 @@ Contains scripts for evaluating baseline and fine-tuned NER models.
 Contains raw data, silver-annotated training data, and gold-standard evaluation data.
 
 - `raw/` — Raw data used to prepare the silver-annotated dataset, along with a script for DOI-based deduplication.
-- `silver/` — Silver-annotated scientific texts stored as a compressed `.7z` archive.
+- `silver/` — Silver-annotated scientific texts stored as a compressed `.tar.gz` archive.
 - `gold/` — Manually annotated gold-standard data stored in Hugging Face Datasets format.
 
 The silver-annotated dataset is used for training, while the gold-standard dataset is used exclusively for evaluation. DOI-based deduplication was performed to prevent publication-level overlap between the datasets.
