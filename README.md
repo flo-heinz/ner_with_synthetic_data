@@ -307,22 +307,6 @@ Each entity annotation follows the format `[start_token, end_token, label]`, usi
 
 ---
 
-## Reproducibility
-
-The complete working Python environment can be documented using:
-
-```bash
-pip freeze > requirements_full.txt
-```
-
-Alternatively, export the Conda environment:
-
-```bash
-conda env export > environment.yml
-```
-
----
-
 ## Notes
 
 - Unmodified framework components, configuration files, and supporting utilities can be obtained from the [original Sustainability ENGAGE project](https://gitlab.uzh.ch/LiRI/projects/engage).
