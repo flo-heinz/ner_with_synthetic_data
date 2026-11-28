@@ -10,10 +10,10 @@ writes deduplicated GLiNER examples as a JSON array.
 
 Example usage:
     # Convert the dataset using the default paths
-    python path/to/convert_synthetic_ner.py
+    python create_gliner_training_data_with_syn.py
 
     # Override input and output paths
-    python path/to/convert_synthetic_ner.py \
+    python create_gliner_training_data_with_syn.py \
         --input-file data/local/ner/synthetic.json \
         --output-file data/local/ner/filtered.json
 """
