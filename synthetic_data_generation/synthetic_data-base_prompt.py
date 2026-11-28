@@ -6,9 +6,9 @@ entity meanings, validates token spans, and collects unique sentences until
 each available label reaches its entity mention quota.
 
 Example usage (from the ENGAGE project root, with the model server running):
-    python synthetic_data-initial_prompt.py --output_file synthesized_data_8shot_300_initial_prompt.json
+    python synthetic_data-base_prompt.py.py --output_file synthesized_data_8shot_300_initial_prompt.json
 
-    python synthetic_data-initial_prompt.py --synthetic_entities_per_label 300 --temperature 0.8 --few_shot_sentence_count 8 --max_entity_occurrences 5 --output_file synthesized_data_8shot_300_initial_prompt.json
+    python synthetic_data-base_prompt.py.py --synthetic_entities_per_label 300 --temperature 0.8 --few_shot_sentence_count 8 --max_entity_occurrences 5 --output_file synthesized_data_8shot_300_initial_prompt.json
 
 The output filename is required and is resolved under data/local/ner.
 """
