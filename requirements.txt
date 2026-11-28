@@ -1,0 +1,9 @@
+# Additional dependencies for the Sustainability ENGAGE thesis experiments
+# Install the ENGAGE framework and CUDA-compatible PyTorch separately.
+gliner
+protobuf
+zshot
+openai
+datasets
+evaluate
+json2xml
