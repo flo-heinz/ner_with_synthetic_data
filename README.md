@@ -24,6 +24,7 @@ This repository contains scripts developed or modified specifically for the thes
 │   └── gold/
 ├── data_conversion/
 │   ├── create_gliner_training_data.py
+│   ├── create_gliner_training_data_with_negatives.py
 │   └── create_gliner_training_data_with_syn.py
 ├── finetuning/
 │   ├── finetune_nunerzero_span.py
@@ -46,7 +47,7 @@ This repository contains scripts developed or modified specifically for the thes
 |---|---|
 | `Evaluation/` | Evaluation of baseline and fine-tuned models. |
 | `data/` | Raw, silver-annotated, and gold-standard datasets. |
-| `data_conversion/` | Conversion of silver-annotated and synthetic data into GLiNER-compatible training examples. |
+| `data_conversion/` | Conversion of silver-annotated and synthetic data into GLiNER-compatible training examples, with an optional converter retaining sentence-level negative examples. |
 | `finetuning/` | Fine-tuning using silver-annotated, synthetic, or combined data. |
 | `synthetic_data/` | Generated synthetic NER datasets. |
 | `synthetic_data_generation/` | Synthetic data generation with and without annotation guidelines. |
@@ -191,19 +192,33 @@ python synthetic_data_generation/synthetic_data-guidelines_improved.py \
   --output_file synthesized_data_8shot_250_guidelines.json
 ```
 
-Adjust the generation parameters, reference dataset paths, and output filenames according to the desired experiment.
+Adjust the generation parameters, reference dataset paths, and output filenames according to the desired experiment. Both prompting approaches require at least one entity of the target category per sentence; the resulting synthetic training datasets contain only sentence-level positive examples.
 
 ### 6. Convert the Training Data
 
 Convert the datasets into the GLiNER-compatible training format.
 
-**Silver-annotated data:**
+**Silver-annotated data (positive examples only):**
 
 ```bash
 python data_conversion/create_gliner_training_data.py \
   --input-dir /path/to/engage/data/local/ner/outputs/engage-ft-auto-filtered \
   --output-file /path/to/engage/data/local/ner/gliner_training_data_filtered/data.json
 ```
+
+The original converter retains only sentences with at least one valid entity annotation. This matches the positive-only inclusion criterion of the synthetic datasets used in the thesis experiments.
+
+**Silver-annotated data (including negative examples):**
+
+```bash
+python data_conversion/create_gliner_training_data_with_negatives.py \
+  --input-dir /path/to/engage/data/local/ner/outputs/engage-ft-auto-filtered \
+  --output-file /path/to/engage/data/local/ner/gliner_training_data_with_negatives/data.json
+```
+
+This alternative converter retains sentences with valid tokens even when no valid entity annotations are available, representing them with an empty `ner` list (`"ner": []`). Positive and negative examples are counted separately. The separate output path preserves the original positive-only dataset.
+
+This option supports additional experiments investigating the effect of sentence-level negative examples. Empty annotations do not necessarily indicate genuinely entity-free sentences, since automatic annotations may be incomplete. The converter cannot recover sentences removed during upstream preprocessing.
 
 **Synthetic data:**
 
@@ -234,7 +249,7 @@ python finetuning/finetune_nunerzero_span.py \
   --train_fraction 0.2
 ```
 
-The silver-annotated experiments use training fractions of `0.2`, `0.4`, `0.6`, `0.8`, and `1.0`.
+The silver-annotated experiments use training fractions of `0.2`, `0.4`, `0.6`, `0.8`, and `1.0`. For an additional experiment including negative examples, use the output of `create_gliner_training_data_with_negatives.py` as `--train_files` and select a separate model output directory.
 
 **Synthetic-only fine-tuning:**
 
