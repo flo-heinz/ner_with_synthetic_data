@@ -73,9 +73,6 @@ DEFAULT_OUTPUT_FILE = (
 )
 
 
-# Whether to retain examples without any valid entity annotations.
-KEEP_NEGATIVE_EXAMPLES = False
-
 # Only entities belonging to these labels are included in the output dataset.
 ALLOWED_LABELS = {
     "biogas_energy",
@@ -285,7 +282,6 @@ def convert_record(
     Convert one synthetic NER example into GLiNER training format.
 
     Invalid, duplicate, and overlapping entities are removed.
-    Examples without valid entities are optionally discarded.
 
     Args:
         record: Raw synthetic NER example with tokens and entities.
@@ -332,10 +328,6 @@ def convert_record(
 
     # Sort entities by their token positions for consistent output.
     converted_entities.sort(key=lambda span: (span[0], span[1], span[2]))
-
-    # Optionally remove negative examples with no valid entity annotations.
-    if not converted_entities and not KEEP_NEGATIVE_EXAMPLES:
-        return None, skipped_entities
 
     # Construct the token-based representation expected by GLiNER.
     return {
@@ -402,7 +394,6 @@ def main() -> None:
     # Counters for records and entities removed during filtering.
     invalid_records = 0
     duplicate_records = 0
-    empty_records = 0
     malformed_entities = 0
 
     for record in records:
@@ -411,15 +402,7 @@ def main() -> None:
         malformed_entities += skipped_entities
 
         if converted is None:
-            raw_entities = record.get("entities", [])
-
-            # Distinguish records with no original annotations from
-            # other records rejected during conversion.
-            if isinstance(raw_entities, list) and not raw_entities:
-                empty_records += 1
-            else:
-                invalid_records += 1
-
+            invalid_records += 1
             continue
 
         # Remove exact duplicates after conversion and filtering.
@@ -447,7 +430,6 @@ def main() -> None:
     logger.info(f"Saved {len(dataset)} GLiNER examples")
     logger.info(f"Malformed input records: {malformed_input_records}")
     logger.info(f"Invalid records: {invalid_records}")
-    logger.info(f"Empty records skipped: {empty_records}")
     logger.info(f"Duplicate records skipped: {duplicate_records}")
     logger.info(f"Malformed entities skipped: {malformed_entities}")
     logger.info(f"Label counts: {dict(label_counts)}")
