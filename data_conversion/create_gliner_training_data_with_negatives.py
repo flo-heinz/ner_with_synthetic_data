@@ -10,12 +10,12 @@ positive and negative examples into one output JSON file.
 
 Example usage:
     # Run with default input and output paths
-    python create_gliner_training_data_with_negatives.py
+    python create_gliner_training_data.py
 
     # Override input and output paths
-    python create_gliner_training_data_with_negatives.py \
+    python create_gliner_training_data.py \
         --input-dir data/local/ner/outputs/engage-ft-auto-filtered \
-        --output-file data/local/ner/gliner_training_data_with_negatives/data.json
+        --output-file data/local/ner/gliner_training_data/data.json
 """
 
 from __future__ import annotations
@@ -38,10 +38,10 @@ project_dir = Path(__file__).resolve().parents[5]
 logger.info(f"Project directory: {project_dir}")
 
 DEFAULT_INPUT_DIR = (
-    project_dir / "data/local/ner/outputs/engage-ft-auto-filtered"
+    project_dir / "data/local/ner/outputs/engage-ft-auto-preprocessed-doi-clean"
 )
 DEFAULT_OUTPUT_FILE = (
-    project_dir / "data/local/ner/gliner_training_data_with_negatives/data.json"
+    project_dir / "data/local/ner/gliner_training_data_filtered/data.json"
 )
 
 
