@@ -26,6 +26,11 @@ This repository contains scripts developed or modified specifically for the thes
 │   ├── create_gliner_training_data.py
 │   ├── create_gliner_training_data_with_negatives.py
 │   └── create_gliner_training_data_with_syn.py
+├── data_visualization/
+│   ├── plot_entity_distribution.py
+│   ├── plot_classwise_f1.py
+│   ├── plot_synthetic_entity_diversity.py
+│   └── plot_synthetic_quantity.py
 ├── finetuning/
 │   ├── finetune_nunerzero_span.py
 │   └── finetune_nunerzero_span_synth.py
@@ -48,6 +53,7 @@ This repository contains scripts developed or modified specifically for the thes
 | `Evaluation/` | Evaluation of baseline and fine-tuned models. |
 | `data/` | Raw, silver-annotated, and gold-standard datasets. |
 | `data_conversion/` | Conversion of silver-annotated and synthetic data into GLiNER-compatible training examples, with an optional converter retaining sentence-level negative examples. |
+| `data_visualization/` | Visualization of entity distributions, lexical diversity, and NER evaluation results. |
 | `finetuning/` | Fine-tuning using silver-annotated, synthetic, or combined data. |
 | `synthetic_data/` | Generated synthetic NER datasets. |
 | `synthetic_data_generation/` | Synthetic data generation with and without annotation guidelines. |
@@ -303,10 +309,50 @@ Use `--model baseline` to evaluate the pretrained baseline model.
 
 Ensure that the evaluation configuration points to the gold-standard dataset and that the modified evaluation script is integrated into the original framework where necessary.
 
-The evaluation pipeline calculates precision, recall, and F1 score. The thesis reports mean overall evaluation metrics across five runs.
+The evaluation pipeline calculates precision, recall, and F1 score. The thesis reports mean overall evaluation metrics across selected evaluation blocks, with the number of blocks depending on the experiment.
+
+### 9. Visualize the Results
+
+The `data_visualization/` directory contains scripts for reproducing selected figures presented in the thesis.
+
+| Script | Description |
+|---|---|
+| `plot_entity_distribution.py` | Visualizes total and distinct entity counts per category in the silver-annotated subset. |
+| `plot_classwise_f1.py` | Visualizes category-specific mean F1-scores and sample standard deviations across evaluation blocks for one or more configurations. |
+| `plot_synthetic_entity_diversity.py` | Compares distinct entity expressions across the 6-shot, 8-shot, and 10-shot baseline and guideline-informed configurations. |
+| `plot_synthetic_quantity.py` | Compares overall precision, recall, and F1-scores across different quantities of synthetic data. |
+
+Run the following commands from the thesis repository root, adjusting the input paths to the actual dataset locations.
+
+**Entity distribution:**
+
+```bash
+python data_visualization/plot_entity_distribution.py --input_dir /path/to/engage-ft-auto-preprocessed_raw_data --output_path figures/silver_entity_distribution.png
+```
+
+**Category-specific mean F1-scores and standard deviations:**
+
+```bash
+python data_visualization/plot_classwise_f1.py --output_path figures/classwise_f1.png
+```
+
+**Lexical diversity of synthetic data:**
+
+```bash
+python data_visualization/plot_synthetic_entity_diversity.py --input_dir /path/to/parent_directory --output_path figures/synthetic_entity_diversity.png
+```
+
+The input directory must contain the `base_prompt/` and `with_guidelines/` subfolders with the corresponding 6-shot, 8-shot, and 10-shot JSON files. Adjust the paths in the script if the datasets are organized differently.
+
+**Influence of synthetic data quantity:**
+
+```bash
+python data_visualization/plot_synthetic_quantity.py --output_path figures/synthetic_quantity.png
+```
+
+The evaluation scores for the classwise F1 and synthetic quantity plots are defined directly in the respective scripts. Update these values with the corresponding evaluation results when reproducing other configurations. The visualization scripts require Matplotlib and, where applicable, NumPy.
 
 ---
-
 
 ## Notes
 
