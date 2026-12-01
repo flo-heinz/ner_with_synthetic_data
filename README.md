@@ -31,6 +31,8 @@ This repository contains scripts developed or modified specifically for the thes
 │   ├── plot_classwise_f1.py
 │   ├── plot_synthetic_entity_diversity.py
 │   └── plot_synthetic_quantity.py
+├── experiment/
+│   └── analyze_data_statistics.py
 ├── finetuning/
 │   ├── finetune_nunerzero_span.py
 │   └── finetune_nunerzero_span_synth.py
@@ -54,6 +56,7 @@ This repository contains scripts developed or modified specifically for the thes
 | `data/` | Raw, silver-annotated, and gold-standard datasets. |
 | `data_conversion/` | Conversion of silver-annotated and synthetic data into GLiNER-compatible training examples, with an optional converter retaining sentence-level negative examples. |
 | `data_visualization/` | Visualization of entity distributions, lexical diversity, and NER evaluation results. |
+| `experiment/` | Descriptive comparison of sentence lengths, entity lengths, and annotation counts across silver-annotated and synthetic data. |
 | `finetuning/` | Fine-tuning using silver-annotated, synthetic, or combined data. |
 | `synthetic_data/` | Generated synthetic NER datasets. |
 | `synthetic_data_generation/` | Synthetic data generation with and without annotation guidelines. |
@@ -351,6 +354,22 @@ python data_visualization/plot_synthetic_quantity.py --output_path figures/synth
 ```
 
 The evaluation scores for the classwise F1 and synthetic quantity plots are defined directly in the respective scripts. Update these values with the corresponding evaluation results when reproducing other configurations. The visualization scripts require Matplotlib and, where applicable, NumPy.
+
+---
+
+### 10. Analyze Data Statistics
+
+The `experiment/analyze_data_statistics.py` script compares the full silver-annotated subset, its positive-only version, and the selected synthetic data.
+
+From the thesis repository root, run:
+
+```bash
+python experiment/analyze_data_statistics.py --silver /path/to/gliner_training_data_with_negatives/data.json --synthetic /path/to/synthesized_data_8shot_200_base_prompt.json
+```
+
+Provide the full silver-annotated subset containing both sentence-level positive and negative examples. The script derives the positive-only subset by excluding records with empty annotation lists. It supports GLiNER-compatible annotations with inclusive ending token indices and original synthetic annotations with exclusive ending token indices.
+
+The analysis reports descriptive statistics, including mean sentence length, mean annotated entity length, and mean number of entity annotations per sentence. Token lengths are based on the stored token sequences. These statistics do not establish the actual span-level negative-to-positive ratios used during GLiNER fine-tuning.
 
 ---
 
